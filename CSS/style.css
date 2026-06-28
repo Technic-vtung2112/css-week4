@@ -1,0 +1,200 @@
+/* --- THIẾT LẬP CHUNG (GENERAL STYLES) --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    padding: 40px 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* --- 1. LIÊN KẾT BỎ QUA (SKIP TO MAIN CONTENT) --- */
+/* Sử dụng thuộc tính position và lớp giả focus */
+.skip-link {
+    position: absolute;
+    top: -100px; /* Giấu khỏi tầm mắt ban đầu */
+    left: 20px;
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 0 0 8px 8px;
+    z-index: 9999;
+    transition: top 0.3s ease;
+}
+
+/* Chỉ hiển thị khi liên kết được tập trung (focus) qua phím Tab */
+.skip-link:focus {
+    top: 0;
+    outline: 3px solid #3b82f6;
+}
+
+/* --- 2. THANH ĐIỀU HƯỚNG (NAVIGATION BAR) --- */
+/* Áp dụng thuộc tính flex cho phần tử cha */
+header {
+    background-color: #1e293b;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    display: flex;                  /* Thuộc tính Flex bắt buộc */
+    justify-content: space-between; /* Thuộc tính CSS 1: Phân bổ không gian */
+    align-items: center;            /* Thuộc tính CSS 2: Căn giữa theo chiều dọc */
+    padding: 20px 40px;              /* Thuộc tính CSS 3: Tạo khoảng đệm */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-logo {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+}
+
+.nav-menu a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Chuyển đổi mượt mà */
+}
+
+/* Cập nhật phần tử bằng lớp giả di chuột (:hover) */
+.nav-menu a:hover {
+    color: #ffffff;
+    background-color: #334155;
+    transform: translateY(-2px); /* Hiệu ứng nổi lên nhẹ thú vị */
+}
+
+.nav-menu a.active {
+    color: #3b82f6;
+    background-color: #0f172a;
+}
+
+/* --- 3. MÔ HÌNH HỘP CHO HÌNH ẢNH (BOX MODEL STYLING) --- */
+/* Ở mức tối thiểu sử dụng: đường viền (border), đệm (padding) và bán kính viền (border-radius) */
+.styled-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    
+    border: 6px solid #ffffff;       /* Đường viền (Border) */
+    padding: 4px;                    /* Đệm (Padding) */
+    border-radius: 12px;             /* Bán kính viền (Border-radius) */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* Hiệu ứng hover thú vị cho hình ảnh */
+.styled-image:hover {
+    transform: scale(1.03) rotate(1deg); /* Phóng to và xoay nhẹ đầy tính nghệ thuật */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    border-color: #3b82f6;
+}
+
+/* --- 4. CẤU TRÚC TRANG CHỦ & GIỚI THIỆU (LAYOUTS VIA GRID) --- */
+.hero-section, .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.hero-text h1, .about-section h2 {
+    font-size: 2.5rem;
+    color: #0f172a;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-text p, .about-text p {
+    font-size: 1.1rem;
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+/* --- 5. BỐ CỤC GRID CHO THƯ VIỆN (GRID LAYOUT) --- */
+/* Áp dụng thuộc tính grid cho ít nhất một phần tử cha, sử dụng ít nhất hai cột */
+.gallery-section {
+    text-align: center;
+}
+
+.gallery-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.gallery-desc {
+    color: #475569;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.gallery-grid {
+    display: grid;                                               /* Thuộc tính Grid bắt buộc */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Tự động chia cột linh hoạt (ít nhất 2 cột) */
+    gap: 30px;                                                   /* Khoảng cách giữa các ô */
+}
+
+/* --- 6. BỘ CHỌN NTH-CHILD NÂNG CAO (NTH-CHILD SELECTOR) --- */
+/* Tạo sự thay đổi kiểu dáng xen kẽ cho các hình ảnh trong thư viện */
+.gallery-grid .styled-image:nth-child(odd) {
+    border-radius: 40px 12px 40px 12px; /* Góc bo tròn bất đối xứng độc đáo cho ảnh lẻ */
+    border-color: #e2e8f0;
+}
+
+.gallery-grid .styled-image:nth-child(even) {
+    border-radius: 12px 40px 12px 40px; /* Góc bo tròn ngược lại cho ảnh chẵn */
+    border-color: #cbd5e1;
+}
+
+/* --- 7. CHÂN TRANG (FOOTER) --- */
+footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+/* Hỗ trợ Responsive khi màn hình nhỏ */
+@media (max-width: 768px) {
+    .hero-section, .about-content {
+        grid-template-columns: 1fr;
+    }
+    .navbar {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
